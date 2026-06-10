@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+    }
+
+    .box {
+      margin-top: 20px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔥 Click Game</h1>
+
+<button onclick="clickMe()">Click Me!</button>
+
+<div class="box">
+  <p>Points: <span id="points">0</span></p>
+  <p>Points per click: <span id="ppc">1</span></p>
+</div>
+
+<button onclick="upgrade()">Upgrade (cost: 10)</button>
+
+<script>
+let points = 0;
+let pointsPerClick = 1;
+
+function clickMe() {
+  points += pointsPerClick;
+  update();
+}
+
+function upgrade() {
+  if (points >= 10) {
+    points -= 10;
+    pointsPerClick++;
+    update();
+  } else {
+    alert("Not enough points!");
+  }
+}
+
+function update() {
+  document.getElementById("points").innerText = points;
+  document.getElementById("ppc").innerText = pointsPerClick;
+}
+</script>
+
+</body>
+</html>
